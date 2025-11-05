@@ -1,0 +1,484 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\views\\playground\\result.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\views\\playground\\result.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\views\\playground\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\views\\playground\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\views\\playground\\taketest.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\views\\playground\\taketest.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\wwwroot\\css\\landing.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\wwwroot\\css\\landing.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\controllers\\playgroundcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\controllers\\playgroundcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D1FB9123-25D9-406C-B949-B7E0F54A17B0}|QuizAIServices\\QuizAIServices.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiservices\\geminiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D1FB9123-25D9-406C-B949-B7E0F54A17B0}|QuizAIServices\\QuizAIServices.csproj|solutionrelative:quizaiservices\\geminiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D1FB9123-25D9-406C-B949-B7E0F54A17B0}|QuizAIServices\\QuizAIServices.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiservices\\quizaiservices.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{D1FB9123-25D9-406C-B949-B7E0F54A17B0}|QuizAIServices\\QuizAIServices.csproj|solutionrelative:quizaiservices\\quizaiservices.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{308375BB-FA28-4CF5-A433-AB9355293A72}|QuizAIModels\\QuizAIModels.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaimodels\\usertestresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{308375BB-FA28-4CF5-A433-AB9355293A72}|QuizAIModels\\QuizAIModels.csproj|solutionrelative:quizaimodels\\usertestresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DFBF74C-DD1E-48FD-9F9E-AB7BA84AE324}|QuizAIDataAccess\\QuizAIDataAccess.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaidataaccess\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DFBF74C-DD1E-48FD-9F9E-AB7BA84AE324}|QuizAIDataAccess\\QuizAIDataAccess.csproj|solutionrelative:quizaidataaccess\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIDataAccess\\Migrations\\20251105130659_QuizAIMigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QuizAIDataAccess\\Migrations\\20251105130659_QuizAIMigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{308375BB-FA28-4CF5-A433-AB9355293A72}|QuizAIModels\\QuizAIModels.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaimodels\\testquestion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{308375BB-FA28-4CF5-A433-AB9355293A72}|QuizAIModels\\QuizAIModels.csproj|solutionrelative:quizaimodels\\testquestion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\models\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\models\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\models\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\models\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaiweb\\quizaiweb.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{1AA620E7-05BD-4003-BBDD-D99A7C0F2522}|QuizAIWeb\\QuizAIWeb.csproj|solutionrelative:quizaiweb\\quizaiweb.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIDataAccess\\Migrations\\20251105104615_QuizAIMigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QuizAIDataAccess\\Migrations\\20251105104615_QuizAIMigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIDataAccess\\Migrations\\20251105104359_QuizAIMigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QuizAIDataAccess\\Migrations\\20251105104359_QuizAIMigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DFBF74C-DD1E-48FD-9F9E-AB7BA84AE324}|QuizAIDataAccess\\QuizAIDataAccess.csproj|c:\\users\\fenix\\source\\repos\\quizai\\quizaidataaccess\\quizaidataaccess.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{0DFBF74C-DD1E-48FD-9F9E-AB7BA84AE324}|QuizAIDataAccess\\QuizAIDataAccess.csproj|solutionrelative:quizaidataaccess\\quizaidataaccess.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "QuizAIWeb\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "QuizAIWeb\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T10:51:41.036Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "QuizAIWeb\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "QuizAIWeb\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAPYAAAAAAAAAAAAqwAABAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T11:15:16.379Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "landing.css",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\wwwroot\\css\\landing.css",
+              "RelativeDocumentMoniker": "QuizAIWeb\\wwwroot\\css\\landing.css",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\wwwroot\\css\\landing.css",
+              "RelativeToolTip": "QuizAIWeb\\wwwroot\\css\\landing.css",
+              "ViewState": "AgIAACQAAAAAAAAAAAAwwFgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-11-05T12:32:28.345Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Views\\Playground\\Index.cshtml",
+              "RelativeDocumentMoniker": "QuizAIWeb\\Views\\Playground\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Views\\Playground\\Index.cshtml",
+              "RelativeToolTip": "QuizAIWeb\\Views\\Playground\\Index.cshtml",
+              "ViewState": "AgIAAKkBAAAAAAAAAAAAALIBAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T10:49:43.358Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TakeTest.cshtml",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Views\\Playground\\TakeTest.cshtml",
+              "RelativeDocumentMoniker": "QuizAIWeb\\Views\\Playground\\TakeTest.cshtml",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Views\\Playground\\TakeTest.cshtml",
+              "RelativeToolTip": "QuizAIWeb\\Views\\Playground\\TakeTest.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T10:49:58.509Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Result.cshtml",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Views\\Playground\\Result.cshtml",
+              "RelativeDocumentMoniker": "QuizAIWeb\\Views\\Playground\\Result.cshtml",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Views\\Playground\\Result.cshtml",
+              "RelativeToolTip": "QuizAIWeb\\Views\\Playground\\Result.cshtml",
+              "ViewState": "AgIAAF8BAAAAAAAAAAAAAGcBAABPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T10:50:48.607Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "QuizAIWeb\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "QuizAIWeb\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGsAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T10:51:15.921Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "QuizAIWeb\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "QuizAIWeb\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAADIBAAAAAAAAAAAwwFEBAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-11-05T12:35:57.592Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "site.js",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\wwwroot\\js\\site.js",
+              "RelativeDocumentMoniker": "QuizAIWeb\\wwwroot\\js\\site.js",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\wwwroot\\js\\site.js",
+              "RelativeToolTip": "QuizAIWeb\\wwwroot\\js\\site.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-11-05T12:51:15.563Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "PlaygroundController.cs",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Controllers\\PlaygroundController.cs",
+              "RelativeDocumentMoniker": "QuizAIWeb\\Controllers\\PlaygroundController.cs",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Controllers\\PlaygroundController.cs",
+              "RelativeToolTip": "QuizAIWeb\\Controllers\\PlaygroundController.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAQwGQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T10:36:31.842Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "GeminiService.cs",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIServices\\GeminiService.cs",
+              "RelativeDocumentMoniker": "QuizAIServices\\GeminiService.cs",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIServices\\GeminiService.cs",
+              "RelativeToolTip": "QuizAIServices\\GeminiService.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAqwHcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T10:22:02.142Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIDataAccess\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "QuizAIDataAccess\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIDataAccess\\AppDbContext.cs",
+              "RelativeToolTip": "QuizAIDataAccess\\AppDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T10:22:46.56Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "QuizAIServices",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIServices\\QuizAIServices.csproj",
+              "RelativeDocumentMoniker": "QuizAIServices\\QuizAIServices.csproj",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIServices\\QuizAIServices.csproj",
+              "RelativeToolTip": "QuizAIServices\\QuizAIServices.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-05T11:44:33.367Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "UserTestResult.cs",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIModels\\UserTestResult.cs",
+              "RelativeDocumentMoniker": "QuizAIModels\\UserTestResult.cs",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIModels\\UserTestResult.cs",
+              "RelativeToolTip": "QuizAIModels\\UserTestResult.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T10:27:50.859Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "QuizAIWeb\\Views\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "QuizAIWeb\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAAKoBAAAAAAAAAAAqwM0BAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T11:14:53.997Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Program.cs",
+              "RelativeDocumentMoniker": "QuizAIWeb\\Program.cs",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Program.cs",
+              "RelativeToolTip": "QuizAIWeb\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T10:32:25.432Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "QuizAIWeb\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "QuizAIWeb\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T11:12:44.975Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "20251105130659_QuizAIMigration.cs",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIDataAccess\\Migrations\\20251105130659_QuizAIMigration.cs",
+              "RelativeDocumentMoniker": "QuizAIDataAccess\\Migrations\\20251105130659_QuizAIMigration.cs",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIDataAccess\\Migrations\\20251105130659_QuizAIMigration.cs",
+              "RelativeToolTip": "QuizAIDataAccess\\Migrations\\20251105130659_QuizAIMigration.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T13:06:59.413Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "TestQuestion.cs",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIModels\\TestQuestion.cs",
+              "RelativeDocumentMoniker": "QuizAIModels\\TestQuestion.cs",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIModels\\TestQuestion.cs",
+              "RelativeToolTip": "QuizAIModels\\TestQuestion.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T10:22:23.172Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\appsettings.json",
+              "RelativeDocumentMoniker": "QuizAIWeb\\appsettings.json",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\appsettings.json",
+              "RelativeToolTip": "QuizAIWeb\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-05T10:34:52.349Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "LoginViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Models\\LoginViewModel.cs",
+              "RelativeDocumentMoniker": "QuizAIWeb\\Models\\LoginViewModel.cs",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Models\\LoginViewModel.cs",
+              "RelativeToolTip": "QuizAIWeb\\Models\\LoginViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T11:13:32.089Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "RegisterViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Models\\RegisterViewModel.cs",
+              "RelativeDocumentMoniker": "QuizAIWeb\\Models\\RegisterViewModel.cs",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\Models\\RegisterViewModel.cs",
+              "RelativeToolTip": "QuizAIWeb\\Models\\RegisterViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T11:14:04.932Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "QuizAIWeb",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\QuizAIWeb.csproj",
+              "RelativeDocumentMoniker": "QuizAIWeb\\QuizAIWeb.csproj",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIWeb\\QuizAIWeb.csproj",
+              "RelativeToolTip": "QuizAIWeb\\QuizAIWeb.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-05T10:32:33.678Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "20251105104615_QuizAIMigration.cs",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIDataAccess\\Migrations\\20251105104615_QuizAIMigration.cs",
+              "RelativeDocumentMoniker": "QuizAIDataAccess\\Migrations\\20251105104615_QuizAIMigration.cs",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIDataAccess\\Migrations\\20251105104615_QuizAIMigration.cs",
+              "RelativeToolTip": "QuizAIDataAccess\\Migrations\\20251105104615_QuizAIMigration.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T10:46:15.585Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "20251105104359_QuizAIMigration.cs",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIDataAccess\\Migrations\\20251105104359_QuizAIMigration.cs",
+              "RelativeDocumentMoniker": "QuizAIDataAccess\\Migrations\\20251105104359_QuizAIMigration.cs",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIDataAccess\\Migrations\\20251105104359_QuizAIMigration.cs",
+              "RelativeToolTip": "QuizAIDataAccess\\Migrations\\20251105104359_QuizAIMigration.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T10:43:59.826Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "QuizAIDataAccess",
+              "DocumentMoniker": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIDataAccess\\QuizAIDataAccess.csproj",
+              "RelativeDocumentMoniker": "QuizAIDataAccess\\QuizAIDataAccess.csproj",
+              "ToolTip": "C:\\Users\\Fenix\\source\\repos\\QuizAI\\QuizAIDataAccess\\QuizAIDataAccess.csproj",
+              "RelativeToolTip": "QuizAIDataAccess\\QuizAIDataAccess.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-05T10:29:18.961Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 1073,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

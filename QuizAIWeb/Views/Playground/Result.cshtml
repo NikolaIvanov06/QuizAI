@@ -1,0 +1,426 @@
+﻿@using QuizAIModels
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Резултат - QuizAI";
+
+    double score = ViewBag.Score;
+    double grade = ViewBag.Grade;
+    string subject = ViewBag.Subject;
+    string message = ViewBag.Message;
+    List<string> tips = ViewBag.Tips as List<string> ?? new();
+    int correct = ViewBag.Correct;
+    int total = ViewBag.Total;
+
+    var userAnswers = ViewBag.UserAnswers as Dictionary<int, int>;
+    var questions = ViewBag.Questions as List<TestQuestion>;
+    var explanations = ViewBag.Explanations as List<string> ?? new();
+}
+
+@section Styles {
+    <style>
+
+        .body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+        .main-bg {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            backdrop-filter: blur(16px);
+            background: rgba(20, 20, 20, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .question-review {
+            backdrop-filter: blur(12px);
+            background: rgba(30, 30, 30, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+            .question-review:hover {
+                border-color: rgba(102, 126, 234, 0.3);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+            }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 14px 28px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+            .btn-gradient:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+                color: white;
+                text-decoration: none;
+            }
+
+        .btn-outline-glass {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            transition: all 0.3s ease;
+            padding: 14px 28px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+            .btn-outline-glass:hover {
+                background: rgba(255, 255, 255, 0.2);
+                border-color: rgba(255, 255, 255, 0.3);
+                color: white;
+                text-decoration: none;
+                transform: translateY(-1px);
+            }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            background: conic-gradient(#667eea 0% @(score)%, rgba(255,255,255,0.1) @(score)% 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin: 0 auto 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+            .score-circle::before {
+                content: '';
+                position: absolute;
+                width: 120px;
+                height: 120px;
+                background: linear-gradient(135deg, #667eea, #764ba2);
+                border-radius: 50%;
+            }
+
+        .score-text {
+            position: relative;
+            z-index: 1;
+            color: white;
+            font-weight: bold;
+            font-size: 1.8rem;
+        }
+
+        .correct-option {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .incorrect-option {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .option-label {
+            backdrop-filter: blur(8px);
+            background: rgba(40, 40, 40, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 10px 0;
+            transition: all 0.2s ease;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+            .option-label:hover {
+                background: rgba(255, 255, 255, 0.1);
+                color: white;
+            }
+
+        .status-badge {
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .status-correct {
+            background: rgba(34, 197, 94, 0.3);
+            color: #dcfce7;
+            border: 1px solid rgba(34, 197, 94, 0.4);
+        }
+
+        .status-incorrect {
+            background: rgba(239, 68, 68, 0.3);
+            color: #fee2e2;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+
+        /* FIX for disappearing explanation block */
+        .collapse.show {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        .collapse {
+            transition: height 0.35s ease;
+            overflow: visible !important;
+        }
+
+
+
+        /* Explanation section - FIXED */
+        .explanation-content {
+            background: rgba(40, 40, 40, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .explanation-content {
+            position: relative;
+            z-index: 2;
+        }
+
+
+        .explanation-toggle {
+            transition: all 0.3s ease;
+            border: none;
+            width: 100%;
+        }
+
+            .explanation-toggle:focus {
+                box-shadow: none !important;
+            }
+
+        /* Text colors */
+        h1, h2, h3, h4, h5, h6, strong {
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        p, li, span {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .stat-item {
+            backdrop-filter: blur(10px);
+            background: rgba(30, 30, 30, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .question-review {
+                padding: 20px 16px;
+                margin-bottom: 16px;
+            }
+
+            .score-circle {
+                width: 120px;
+                height: 120px;
+            }
+
+                .score-circle::before {
+                    width: 100px;
+                    height: 100px;
+                }
+
+            .score-text {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+}
+
+<div class="main-bg text-white py-8">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <!-- Results Header -->
+        <div class="glass-card p-8 text-center mb-8">
+            <div class="flex flex-col items-center mb-6">
+                <div class="score-circle">
+                    <div class="score-text">@score.ToString("0")%</div>
+                </div>
+                <h1 class="text-3xl font-bold mb-2">🏆 Тест завършен!</h1>
+                <p class="text-xl text-gray-300">@subject</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+                <div class="stat-item">
+                    <div class="text-2xl font-bold text-green-400">@correct/@total</div>
+                    <div class="text-gray-400 text-sm">Верни отговори</div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-2xl font-bold text-blue-400">@grade.ToString("0.00")</div>
+                    <div class="text-gray-400 text-sm">Оценка</div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-2xl font-bold @(score >= 50 ? "text-green-400" : "text-red-400")">
+                        @((score >= 50) ? "✅" : "❌")
+                    </div>
+                    <div class="text-gray-400 text-sm">Резултат</div>
+                </div>
+            </div>
+
+            <!-- AI Feedback -->
+            <div class="bg-gray-800/50 rounded-xl p-6 text-left mb-4">
+                <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
+                    <span class="text-blue-400">💬</span> Обратна връзка от AI
+                </h3>
+                <p class="text-gray-200 mb-4 leading-relaxed">@message</p>
+
+                @if (tips.Any())
+                {
+                    <div>
+                        <h4 class="font-semibold mb-3 flex items-center gap-2">
+                            <span class="text-yellow-400">💡</span> Препоръки за подобрение:
+                        </h4>
+                        <ul class="space-y-3">
+                            @foreach (var tip in tips)
+                            {
+                                <li class="text-gray-300 flex items-start gap-3">
+                                    <span class="text-green-400 mt-1">•</span>
+                                    <span>@tip</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Questions Review -->
+        @if (questions != null && userAnswers != null)
+        {
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-2">
+                    <span class="text-blue-400">📖</span> Детайлен преглед
+                </h2>
+
+                <div class="space-y-6">
+                    @for (int i = 0; i < questions.Count; i++)
+                    {
+                        var q = questions[i];
+                        int correctIndex = q.CorrectOptionIndex;
+                        int userChoice = userAnswers.ContainsKey(i) ? userAnswers[i] : -1;
+                        string explanation = i < explanations.Count ? explanations[i] : "Няма налично обяснение.";
+                        bool isCorrect = userChoice == correctIndex;
+
+                        <div class="question-review">
+                            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
+                                <strong class="text-lg leading-relaxed">@(i + 1). @q.QuestionText</strong>
+                                <span class="status-badge @(isCorrect ? "status-correct" : "status-incorrect")">
+                                    @(isCorrect ? "✅ Верен" : "❌ Грешен")
+                                </span>
+                            </div>
+
+                            <div class="space-y-3">
+                                @for (int j = 0; j < q.Options.Count; j++)
+                                {
+                                    string option = q.Options[j];
+                                    string bgClass = "";
+
+                                    if (j == correctIndex)
+                                        bgClass = "correct-option";
+                                    else if (j == userChoice && j != correctIndex)
+                                        bgClass = "incorrect-option";
+
+                                    <div class="option-label @bgClass">
+                                        <div class="flex items-center gap-4">
+                                            @if (j == correctIndex)
+                                            {
+                                                <span class="text-green-400 text-lg">✓</span>
+                                            }
+                                            else if (j == userChoice && j != correctIndex)
+                                            {
+                                                <span class="text-red-400 text-lg">✗</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-gray-500 text-lg">○</span>
+                                            }
+                                            <span class="flex-1">@option</span>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+
+                            <!-- Explanation - FIXED with proper Bootstrap integration -->
+                            <div class="mt-5">
+                                <button class="btn-outline-glass explanation-toggle flex items-center justify-center gap-2 w-full"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#explanation_@i"
+                                        aria-expanded="false"
+                                        aria-controls="explanation_@i">
+                                    <span class="explanation-text">Покажи обяснение</span>
+                                    <i class="bi bi-chevron-down transition-transform duration-300 ms-1"></i>
+                                </button>
+
+                                <div class="collapse" id="explanation_@i">
+                                    <div class="explanation-content mt-3">
+                                        <p class="text-gray-200 leading-relaxed">@explanation</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+            <a asp-action="Index" class="btn-outline-glass text-center flex items-center justify-center gap-2">
+                <span>🎯</span>
+                <span>Нов тест</span>
+            </a>
+            <a href="/" class="btn-gradient text-center flex items-center justify-center gap-2">
+                <span>🏠</span>
+                <span>Начална страница</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Only handle text + icon changes — no manual collapse control
+            document.querySelectorAll('.collapse').forEach(collapse => {
+                const button = document.querySelector(`[data-bs-target="#${collapse.id}"]`);
+                const textSpan = button?.querySelector('.explanation-text');
+                const icon = button?.querySelector('.bi-chevron-down');
+
+                collapse.addEventListener('show.bs.collapse', function () {
+                    if (textSpan) textSpan.textContent = 'Скрий обяснение';
+                    if (icon) icon.style.transform = 'rotate(180deg)';
+                });
+
+                collapse.addEventListener('hide.bs.collapse', function () {
+                    if (textSpan) textSpan.textContent = 'Покажи обяснение';
+                    if (icon) icon.style.transform = 'rotate(0deg)';
+                });
+            });
+        });
+    </script>
+}

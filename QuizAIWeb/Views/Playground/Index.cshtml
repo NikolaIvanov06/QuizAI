@@ -1,0 +1,557 @@
+﻿@{
+    ViewData["Title"] = "QuizAI Playground";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <style>
+        .main-bg {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .glass-card {
+            backdrop-filter: blur(20px);
+            background: rgba(25, 25, 25, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(40, 40, 40, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: white;
+            padding: 1rem 1.25rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: rgba(102, 126, 234, 0.6);
+            box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+            background: rgba(50, 50, 50, 0.8);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Fixed Dropdown Styling */
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 1rem center;
+            background-repeat: no-repeat;
+            background-size: 1rem;
+            padding-right: 3rem;
+        }
+
+        .form-select option {
+            background: #1a1a1a;
+            color: white;
+            padding: 0.75rem;
+            border: none;
+        }
+
+        /* Glass Radio Group - Fixed */
+        .glass-radio-group {
+            display: flex;
+            position: relative;
+            background: rgba(40, 40, 40, 0.7);
+            border-radius: 14px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .glass-radio-group input {
+            display: none;
+        }
+
+        .glass-radio-group label {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .glass-radio-group label:hover {
+            color: #ffffff;
+        }
+
+        .glass-radio-group input:checked + label {
+            color: #ffffff;
+        }
+
+        .glass-glider {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            width: calc((100% - 24px) / 3);
+            border-radius: 10px;
+            z-index: 1;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin: 0 4px;
+        }
+
+        #glass-easy:checked ~ .glass-glider {
+            transform: translateX(0%);
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.9), rgba(22, 163, 74, 1));
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+        }
+
+        #glass-medium:checked ~ .glass-glider {
+            transform: translateX(100%);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.9), rgba(217, 119, 6, 1));
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        #glass-hard:checked ~ .glass-glider {
+            transform: translateX(200%);
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.9), rgba(220, 38, 38, 1));
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Difficulty Info */
+        .difficulty-info {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+            margin-top: 0.75rem;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .difficulty-auto {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .difficulty-manual {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+
+        /* Slider Styles */
+        .slider-container {
+            padding: 0.5rem 0;
+        }
+
+        .slider {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .question-count {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .count-value {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-weight: 600;
+            padding: 1.25rem 2rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+        }
+
+        .loading .btn-text {
+            opacity: 0;
+        }
+
+        .loading .loading-spinner {
+            display: block;
+        }
+
+        .dot-spinner {
+            --uib-size: 2rem;
+            --uib-speed: .9s;
+            --uib-color: #ffffff;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: var(--uib-size);
+            width: var(--uib-size);
+        }
+
+        .dot-spinner__dot {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            height: 100%;
+            width: 100%;
+        }
+
+        .dot-spinner__dot::before {
+            content: '';
+            height: 20%;
+            width: 20%;
+            border-radius: 50%;
+            background-color: var(--uib-color);
+            transform: scale(0);
+            opacity: 0.5;
+            animation: pulse0112 calc(var(--uib-speed) * 1.111) ease-in-out infinite;
+        }
+
+        .dot-spinner__dot:nth-child(2) { transform: rotate(45deg); }
+        .dot-spinner__dot:nth-child(2)::before { animation-delay: calc(var(--uib-speed) * -0.875); }
+        .dot-spinner__dot:nth-child(3) { transform: rotate(90deg); }
+        .dot-spinner__dot:nth-child(3)::before { animation-delay: calc(var(--uib-speed) * -0.75); }
+        .dot-spinner__dot:nth-child(4) { transform: rotate(135deg); }
+        .dot-spinner__dot:nth-child(4)::before { animation-delay: calc(var(--uib-speed) * -0.625); }
+        .dot-spinner__dot:nth-child(5) { transform: rotate(180deg); }
+        .dot-spinner__dot:nth-child(5)::before { animation-delay: calc(var(--uib-speed) * -0.5); }
+        .dot-spinner__dot:nth-child(6) { transform: rotate(225deg); }
+        .dot-spinner__dot:nth-child(6)::before { animation-delay: calc(var(--uib-speed) * -0.375); }
+        .dot-spinner__dot:nth-child(7) { transform: rotate(270deg); }
+        .dot-spinner__dot:nth-child(7)::before { animation-delay: calc(var(--uib-speed) * -0.25); }
+        .dot-spinner__dot:nth-child(8) { transform: rotate(315deg); }
+        .dot-spinner__dot:nth-child(8)::before { animation-delay: calc(var(--uib-speed) * -0.125); }
+
+        @@keyframes pulse0112 {
+            0%, 100% { transform: scale(0); opacity: 0.5; }
+            50% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @@media (max-width: 768px) {
+            .main-bg {
+                padding: 1rem 0;
+            }
+            
+            .glass-card {
+                padding: 1.5rem;
+                margin: 0 1rem 1.5rem 1rem;
+            }
+            
+            .glass-radio-group {
+                flex-direction: column;
+            }
+            
+            .glass-radio-group label {
+                padding: 1rem;
+            }
+            
+            .glass-glider {
+                width: calc(100% - 16px);
+                height: calc((100% - 24px) / 3);
+                transform: none !important;
+                transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            }
+            
+            #glass-easy:checked ~ .glass-glider { transform: translateY(0%) !important; }
+            #glass-medium:checked ~ .glass-glider { transform: translateY(100%) !important; }
+            #glass-hard:checked ~ .glass-glider { transform: translateY(200%) !important; }
+        }
+
+        @@media (max-width: 480px) {
+            .glass-card {
+                padding: 1.25rem;
+                border-radius: 16px;
+            }
+            
+            .form-input {
+                padding: 0.875rem 1rem;
+            }
+            
+            .btn-primary {
+                padding: 1.1rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+}
+
+<div class="main-bg text-white">
+    <div class="container mx-auto px-4 max-w-2xl">
+        <!-- Hero Section -->
+        <section class="text-center mb-8">
+            <div class="glass-card">
+                <h1 class="text-3xl md:text-4xl font-bold mb-3">QuizAI</h1>
+                <p class="text-lg text-gray-300">Създай персонализиран тест и провери знанията си!</p>
+            </div>
+        </section>
+
+        <!-- Quiz Configuration Panel -->
+        <section>
+            <div class="glass-card">
+                <h2 class="text-2xl font-bold mb-6 text-white">Конфигурация на теста</h2>
+                
+                <form id="quizForm" asp-action="StartTest" method="post">
+                    <!-- Subject Input -->
+                    <div class="form-group">
+                        <label class="form-label">Предмет</label>
+                        <input type="text" name="subject" class="form-input form-input-glass" 
+                               placeholder="Пример: Математика, История, Биология..." required />
+                    </div>
+
+                    <!-- Grade Selection - Fixed Dropdown -->
+                    <div class="form-group">
+                        <label class="form-label">Клас</label>
+                        <select name="grade" id="gradeSelect" class="form-input form-select" required>
+                            <option value="" disabled selected>Изберете клас</option>
+                            @for (int i = 1; i <= 12; i++)
+                            {
+                                <option value="@i">@i клас</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Difficulty Selection -->
+                    <div class="form-group">
+                        <label class="form-label">Трудност</label>
+                        <div class="glass-radio-group">
+                            <input type="radio" name="difficulty" id="glass-easy" value="лесно" checked />
+                            <label for="glass-easy">Лесно</label>
+
+                            <input type="radio" name="difficulty" id="glass-medium" value="средно" />
+                            <label for="glass-medium">Средно</label>
+
+                            <input type="radio" name="difficulty" id="glass-hard" value="трудно" />
+                            <label for="glass-hard">Трудно</label>
+
+                            <div class="glass-glider"></div>
+                        </div>
+                        <div class="difficulty-info">
+                            Автоматично зададена трудност за: 
+                            <span id="difficulty-level" class="difficulty-auto">1-4 клас (Лесно)</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Question Count -->
+                    <div class="form-group">
+                        <label class="form-label">❓ Брой въпроси</label>
+                        <div class="slider-container">
+                            <input type="range" name="questionCount" min="5" max="20" value="10" class="slider" />
+                            <div class="question-count">
+                                <span>5</span>
+                                <span class="count-value" id="question-count">10</span>
+                                <span>20</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-primary" id="generateBtn">
+                        <span class="btn-text">⚡ Генерирай тест</span>
+                        <div class="loading-spinner">
+                            <div class="dot-spinner">
+                                <div class="dot-spinner__dot"></div>
+                                <div class="dot-spinner__dot"></div>
+                                <div class="dot-spinner__dot"></div>
+                                <div class="dot-spinner__dot"></div>
+                                <div class="dot-spinner__dot"></div>
+                                <div class="dot-spinner__dot"></div>
+                                <div class="dot-spinner__dot"></div>
+                                <div class="dot-spinner__dot"></div>
+                            </div>
+                        </div>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Update question count display
+        const rangeInput = document.querySelector('input[type="range"]');
+        const questionCount = document.getElementById('question-count');
+        
+        if (rangeInput && questionCount) {
+            rangeInput.addEventListener('input', function() {
+                questionCount.textContent = this.value;
+            });
+        }
+
+        // Adaptive difficulty based on grade selection
+        const gradeSelect = document.getElementById('gradeSelect');
+        const easyRadio = document.getElementById('glass-easy');
+        const mediumRadio = document.getElementById('glass-medium');
+        const hardRadio = document.getElementById('glass-hard');
+        const difficultyLevel = document.getElementById('difficulty-level');
+
+        function updateDifficultyBasedOnGrade(grade) {
+            let selectedDifficulty = 'лесно';
+            let difficultyText = '';
+
+            if (grade <= 4) {
+                selectedDifficulty = 'лесно';
+                difficultyText = '1-4 клас (Лесно)';
+                easyRadio.checked = true;
+            } else if (grade <= 8) {
+                selectedDifficulty = 'средно';
+                difficultyText = '5-8 клас (Средно)';
+                mediumRadio.checked = true;
+            } else {
+                selectedDifficulty = 'трудно';
+                difficultyText = '9-12 клас (Трудно)';
+                hardRadio.checked = true;
+            }
+
+            difficultyLevel.textContent = difficultyText;
+            difficultyLevel.className = 'difficulty-auto';
+
+            // Trigger visual update
+            const event = new Event('change', { bubbles: true });
+            document.querySelector('input[name="difficulty"]:checked').dispatchEvent(event);
+        }
+
+        // Initialize with default
+        updateDifficultyBasedOnGrade(1);
+
+        // Update difficulty when grade changes
+        gradeSelect.addEventListener('change', function() {
+            const selectedGrade = parseInt(this.value);
+            if (selectedGrade) {
+                updateDifficultyBasedOnGrade(selectedGrade);
+            }
+        });
+
+        // Manual difficulty selection
+        document.querySelectorAll('input[name="difficulty"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const selectedGrade = parseInt(gradeSelect.value);
+                if (selectedGrade) {
+                    let expectedDifficulty = '';
+                    if (selectedGrade <= 4) expectedDifficulty = 'Лесно';
+                    else if (selectedGrade <= 8) expectedDifficulty = 'Средно';
+                    else expectedDifficulty = 'Трудно';
+
+                    difficultyLevel.textContent = `Ръчно избрана трудност (препоръчително: ${expectedDifficulty})`;
+                    difficultyLevel.className = 'difficulty-manual';
+                }
+            });
+        });
+
+        // Form submission
+        const form = document.getElementById('quizForm');
+        const generateBtn = document.getElementById('generateBtn');
+
+        form.addEventListener('submit', function(e) {
+            const subjectInput = document.querySelector('input[name="subject"]');
+            
+            if (!subjectInput.value.trim()) {
+                e.preventDefault();
+                alert('Моля, въведете предмет за теста.');
+                subjectInput.focus();
+                return;
+            }
+
+            if (!gradeSelect.value) {
+                e.preventDefault();
+                alert('Моля, изберете клас.');
+                gradeSelect.focus();
+                return;
+            }
+
+            generateBtn.disabled = true;
+            generateBtn.classList.add('loading');
+        });
+
+        // Prevent dropdown from affecting layout
+        document.addEventListener('DOMContentLoaded', function() {
+            const selects = document.querySelectorAll('.form-select');
+            selects.forEach(select => {
+                select.addEventListener('mousedown', function(e) {
+                    e.stopPropagation();
+                });
+            });
+        });
+    </script>
+}

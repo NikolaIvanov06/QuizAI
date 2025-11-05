@@ -1,0 +1,15 @@
+C:\Users\Fenix\source\repos\QuizAI\QuizAIModels\bin\Debug\net8.0\QuizAIModels.deps.json
+C:\Users\Fenix\source\repos\QuizAI\QuizAIModels\bin\Debug\net8.0\QuizAIModels.runtimeconfig.json
+C:\Users\Fenix\source\repos\QuizAI\QuizAIModels\bin\Debug\net8.0\QuizAIModels.dll
+C:\Users\Fenix\source\repos\QuizAI\QuizAIModels\bin\Debug\net8.0\QuizAIModels.pdb
+C:\Users\Fenix\source\repos\QuizAI\QuizAIModels\obj\Debug\net8.0\QuizAIModels.csproj.AssemblyReference.cache
+C:\Users\Fenix\source\repos\QuizAI\QuizAIModels\obj\Debug\net8.0\QuizAIModels.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Fenix\source\repos\QuizAI\QuizAIModels\obj\Debug\net8.0\QuizAIModels.AssemblyInfoInputs.cache
+C:\Users\Fenix\source\repos\QuizAI\QuizAIModels\obj\Debug\net8.0\QuizAIModels.AssemblyInfo.cs
+C:\Users\Fenix\source\repos\QuizAI\QuizAIModels\obj\Debug\net8.0\QuizAIModels.csproj.CoreCompileInputs.cache
+C:\Users\Fenix\source\repos\QuizAI\QuizAIModels\obj\Debug\net8.0\QuizAIModels.sourcelink.json
+C:\Users\Fenix\source\repos\QuizAI\QuizAIModels\obj\Debug\net8.0\QuizAIModels.dll
+C:\Users\Fenix\source\repos\QuizAI\QuizAIModels\obj\Debug\net8.0\refint\QuizAIModels.dll
+C:\Users\Fenix\source\repos\QuizAI\QuizAIModels\obj\Debug\net8.0\QuizAIModels.pdb
+C:\Users\Fenix\source\repos\QuizAI\QuizAIModels\obj\Debug\net8.0\QuizAIModels.genruntimeconfig.cache
+C:\Users\Fenix\source\repos\QuizAI\QuizAIModels\obj\Debug\net8.0\ref\QuizAIModels.dll

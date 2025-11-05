@@ -1,0 +1,31 @@
+```json
+{
+  "questions": [
+    {
+      "question": "Как казваме 'Здравейте' на английски?",
+      "options": ["Goodbye", "Thank you", "Hello", "Please"],
+      "correctIndex": 2
+    },
+    {
+      "question": "Кое число идва след 'three'?",
+      "options": ["One", "Five", "Four", "Two"],
+      "correctIndex": 2
+    },
+    {
+      "question": "Кое животно казва 'Meow'?",
+      "options": ["Dog", "Cow", "Cat", "Pig"],
+      "correctIndex": 2
+    },
+    {
+      "question": "Какъв цвят е слънцето?",
+      "options": ["Blue", "Green", "Yellow", "Red"],
+      "correctIndex": 2
+    },
+    {
+      "question": "Коя дума означава 'книга'?",
+      "options": ["Pen", "Bag", "Book", "Pencil"],
+      "correctIndex": 2
+    }
+  ]
+}
+```

@@ -1,0 +1,462 @@
+﻿@model QuizAIWeb.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Register - QuizAI";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .auth-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            }
+
+        .auth-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .form-floating-custom {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control-custom {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+            .form-control-custom:focus {
+                outline: none;
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+                background: rgba(255, 255, 255, 0.95);
+            }
+
+            .form-control-custom.input-validation-error {
+                border-color: #ef4444;
+                box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+            }
+
+                .form-control-custom.input-validation-error:focus {
+                    border-color: #ef4444;
+                    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+                }
+
+        .form-label-custom {
+            position: absolute;
+            top: 50%;
+            left: 1rem;
+            transform: translateY(-50%);
+            color: #6b7280;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            background: white;
+            padding: 0 0.5rem;
+            margin: 0;
+        }
+
+        .form-control-custom:focus + .form-label-custom,
+        .form-control-custom:not(:placeholder-shown) + .form-label-custom {
+            top: 0;
+            font-size: 0.875rem;
+            color: #3b82f6;
+        }
+
+        .form-control-custom.input-validation-error + .form-label-custom {
+            color: #ef4444;
+        }
+
+        .btn-auth {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+            .btn-auth:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            }
+
+            .btn-auth:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+                transform: none;
+            }
+
+        .auth-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+            .auth-link:hover {
+                color: #2563eb;
+            }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.1;
+        }
+
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            background: #3b82f6;
+            top: -50px;
+            right: -50px;
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            background: #8b5cf6;
+            bottom: -30px;
+            left: -30px;
+        }
+
+        .password-strength {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            margin-top: 0.25rem;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            width: 0%;
+        }
+
+        .validation-summary {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+            .validation-summary ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .validation-summary li {
+                color: #ef4444;
+                font-size: 0.875rem;
+                margin-bottom: 0.25rem;
+            }
+
+                .validation-summary li:last-child {
+                    margin-bottom: 0;
+                }
+
+        .field-validation-error {
+            display: block;
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            padding-left: 0.5rem;
+        }
+
+        .alert {
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid transparent;
+        }
+
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.2);
+            color: #059669;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        @@keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading .loading-spinner {
+            display: inline-block;
+        }
+
+        .loading .btn-text {
+            display: inline-block;
+        }
+    </style>
+}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+
+        <h1 class="auth-title">Join QuizAI</h1>
+        <p class="auth-subtitle">Start your AI-powered learning adventure</p>
+
+        <!-- Display model-level errors (like existing account) -->
+        @if (!ViewData.ModelState.IsValid && ViewData.ModelState[string.Empty]?.Errors.Any() == true)
+        {
+            <div class="alert alert-danger">
+                <ul style="margin: 0; padding-left: 1rem;">
+                    @foreach (var error in ViewData.ModelState[string.Empty]?.Errors)
+                    {
+                        <li>@error.ErrorMessage</li>
+                    }
+                </ul>
+            </div>
+        }
+
+        <!-- Display success messages -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        <!-- Display validation summary for property errors -->
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <form asp-action="Register" method="post" id="registerForm">
+            <div class="form-floating-custom">
+                <input asp-for="Email" class="form-control-custom" placeholder=" " />
+                <label asp-for="Email" class="form-label-custom">Email Address</label>
+                <span asp-validation-for="Email" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-floating-custom">
+                <input asp-for="Password" class="form-control-custom" placeholder=" " type="password" id="password" />
+                <label asp-for="Password" class="form-label-custom">Password</label>
+                <span asp-validation-for="Password" class="field-validation-error"></span>
+                <div class="password-strength">
+                    <div id="strengthText" class="text-gray-500"></div>
+                    <div class="strength-bar">
+                        <div id="strengthFill" class="strength-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-floating-custom">
+                <input asp-for="ConfirmPassword" class="form-control-custom" placeholder=" " type="password" />
+                <label asp-for="ConfirmPassword" class="form-label-custom">Confirm Password</label>
+                <span asp-validation-for="ConfirmPassword" class="field-validation-error"></span>
+            </div>
+
+            <button type="submit" class="btn-auth" id="submitBtn">
+                <span class="loading-spinner" style="display: none;"></span>
+                <span class="btn-text">Create Account</span>
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="text-gray-600">
+                Already have an account?
+                <a asp-action="Login" class="auth-link">Sign in here</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Add floating label functionality
+        document.querySelectorAll('.form-control-custom').forEach(input => {
+            input.addEventListener('focus', function () {
+                this.parentElement.classList.add('focused');
+            });
+
+            input.addEventListener('blur', function () {
+                if (!this.value) {
+                    this.parentElement.classList.remove('focused');
+                }
+            });
+
+            // Check on page load
+            if (input.value) {
+                input.parentElement.classList.add('focused');
+            }
+
+            // Add error class if field has validation errors
+            const errorSpan = this.nextElementSibling?.nextElementSibling;
+            if (errorSpan && errorSpan.textContent.trim() !== '') {
+                this.classList.add('input-validation-error');
+            }
+        });
+
+        // Password strength indicator
+        const passwordInput = document.getElementById('password');
+        const strengthText = document.getElementById('strengthText');
+        const strengthFill = document.getElementById('strengthFill');
+
+        passwordInput?.addEventListener('input', function () {
+            const password = this.value;
+            let strength = 0;
+            let text = '';
+            let color = '';
+
+            if (password.length >= 8) strength += 25;
+            if (/[A-Z]/.test(password)) strength += 25;
+            if (/[0-9]/.test(password)) strength += 25;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 25;
+
+            if (strength === 0) {
+                text = '';
+                color = 'transparent';
+            } else if (strength <= 25) {
+                text = 'Weak';
+                color = '#ef4444';
+            } else if (strength <= 50) {
+                text = 'Fair';
+                color = '#f59e0b';
+            } else if (strength <= 75) {
+                text = 'Good';
+                color = '#10b981';
+            } else {
+                text = 'Strong';
+                color = '#059669';
+            }
+
+            strengthText.textContent = text;
+            strengthFill.style.width = strength + '%';
+            strengthFill.style.background = color;
+        });
+
+        // Form submission loading state
+        document.getElementById('registerForm')?.addEventListener('submit', function () {
+            const submitBtn = document.getElementById('submitBtn');
+            const spinner = submitBtn.querySelector('.loading-spinner');
+            const btnText = submitBtn.querySelector('.btn-text');
+
+            submitBtn.disabled = true;
+            spinner.style.display = 'inline-block';
+            btnText.textContent = 'Creating Account...';
+        });
+
+        // Real-time validation feedback
+        document.querySelectorAll('.form-control-custom').forEach(input => {
+            input.addEventListener('blur', function () {
+                // Trigger validation on blur
+                this.dispatchEvent(new Event('change'));
+            });
+
+            input.addEventListener('input', function () {
+                // Remove error styling when user starts typing
+                if (this.classList.contains('input-validation-error')) {
+                    this.classList.remove('input-validation-error');
+                    const errorSpan = this.nextElementSibling?.nextElementSibling;
+                    if (errorSpan) {
+                        errorSpan.textContent = '';
+                    }
+                }
+            });
+        });
+
+        // Check for existing validation errors on page load and style accordingly
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.form-control-custom').forEach(input => {
+                const errorSpan = input.nextElementSibling?.nextElementSibling;
+                if (errorSpan && errorSpan.textContent.trim() !== '') {
+                    input.classList.add('input-validation-error');
+                }
+            });
+        });
+    </script>
+}

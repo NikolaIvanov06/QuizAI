@@ -1,0 +1,350 @@
+﻿@model List<QuizAIModels.TestQuestion>
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Тест - QuizAI";
+    string subject = ViewBag.Subject ?? "Тест";
+    int grade = ViewBag.Grade ?? 5;
+    string difficulty = ViewBag.Difficulty ?? "средно";
+}
+
+@section Styles {
+    <style>
+        .body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+        .main-bg {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            backdrop-filter: blur(16px);
+            background: rgba(20, 20, 20, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .question-card {
+            backdrop-filter: blur(12px);
+            background: rgba(30, 30, 30, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+            .question-card:hover {
+                border-color: rgba(102, 126, 234, 0.3);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+            }
+
+        .option-label {
+            backdrop-filter: blur(8px);
+            background: rgba(40, 40, 40, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            padding: 16px 20px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+            .option-label:hover {
+                background: rgba(102, 126, 234, 0.2);
+                border-color: rgba(102, 126, 234, 0.4);
+                transform: translateX(4px);
+                color: white;
+            }
+
+            .option-label.selected {
+                background: rgba(102, 126, 234, 0.3);
+                border-color: rgba(102, 126, 234, 0.6);
+                box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+                color: white;
+            }
+
+        .option-radio {
+            display: none;
+        }
+
+        .option-circle {
+            width: 22px;
+            height: 22px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .option-label:hover .option-circle {
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .option-label.selected .option-circle {
+            border-color: #667eea;
+            background: #667eea;
+        }
+
+        .option-circle::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: white;
+            display: none;
+        }
+
+        .option-label.selected .option-circle::after {
+            display: block;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 18px 28px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 24px;
+        }
+
+            .btn-gradient:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+            }
+
+        .progress-bar {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 10px;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            transition: width 0.3s ease;
+            width: 0%;
+            border-radius: 10px;
+        }
+
+        .timer {
+            backdrop-filter: blur(12px);
+            background: rgba(30, 30, 30, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 14px 24px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            min-width: 90px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+
+        /* Floating backgrounds */
+        .floating-bg {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .bg-1 {
+            width: 300px;
+            height: 300px;
+            background: #667eea;
+            top: -100px;
+            right: -100px;
+        }
+
+        .bg-2 {
+            width: 250px;
+            height: 250px;
+            background: #764ba2;
+            bottom: -80px;
+            left: -80px;
+        }
+
+        /* Text improvements */
+        h1, h2, h3, strong {
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        p, span {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Responsive improvements */
+        @@media (max-width: 768px) {
+            .question-card {
+                padding: 20px 16px;
+                margin-bottom: 16px;
+            }
+
+            .option-label {
+                padding: 14px 16px;
+                margin: 8px 0;
+            }
+
+            .timer {
+                font-size: 18px;
+                padding: 12px 20px;
+                min-width: 80px;
+            }
+
+            .btn-gradient {
+                padding: 16px 24px;
+            }
+        }
+    </style>
+}
+
+<div class="main-bg text-white py-8">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <!-- Header with Progress -->
+        <div class="glass-card p-6 mb-8 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-900/10 to-purple-900/10 -z-10"></div>
+            <div class="floating-bg bg-1"></div>
+            <div class="floating-bg bg-2"></div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-4">
+                <div class="text-center md:text-left">
+                    <h1 class="text-2xl font-bold mb-2">🧩 @subject</h1>
+                    <p class="text-gray-300 text-lg">@grade клас • @difficulty</p>
+                </div>
+                <div class="timer">
+                    <span id="timer">30:00</span>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progress-bar" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Questions Form -->
+        <form id="quizForm" method="post" asp-action="SubmitTest">
+            <input type="hidden" name="subject" value="@subject" />
+            <input type="hidden" name="grade" value="@grade" />
+            <input type="hidden" name="difficulty" value="@difficulty" />
+
+            <div id="questions">
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    <div class="question-card">
+                        <strong class="text-lg block mb-4">@(i + 1). @Model[i].QuestionText</strong>
+
+                        <div class="options-container">
+                            @for (int j = 0; j < Model[i].Options.Count; j++)
+                            {
+                                var optId = $"q{i}_{j}";
+                                <label class="option-label" for="@optId">
+                                    <input class="option-radio" type="radio" name="userAnswers[@i]" value="@j" id="@optId" required />
+                                    <div class="option-circle"></div>
+                                    <span>@Model[i].Options[j]</span>
+                                </label>
+                            }
+                        </div>
+
+                        <!-- Hidden fields -->
+                        <input type="hidden" name="questions[@i].QuestionText" value="@Model[i].QuestionText" />
+                        @for (int j = 0; j < Model[i].Options.Count; j++)
+                        {
+                            <input type="hidden" name="questions[@i].Options[@j]" value="@Model[i].Options[j]" />
+                        }
+                        <input type="hidden" name="questions[@i].CorrectOptionIndex" value="@Model[i].CorrectOptionIndex" />
+                    </div>
+                }
+            </div>
+
+            <button type="submit" class="btn-gradient">
+                ✅ Предай тест
+            </button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Timer functionality
+        let totalTime = 30 * 60; // 30 minutes
+        let remaining = totalTime;
+        const timerEl = document.getElementById('timer');
+        const progressBar = document.getElementById('progress-bar');
+
+        function updateTimer() {
+            const m = Math.floor(remaining / 60);
+            const s = remaining % 60;
+            timerEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+            // Update progress bar
+            const progress = 100 - (remaining / totalTime) * 100;
+            progressBar.style.width = progress + '%';
+
+            if (remaining <= 0) {
+                document.getElementById('quizForm').submit();
+            } else {
+                remaining--;
+                setTimeout(updateTimer, 1000);
+            }
+        }
+
+        // Start the timer
+        updateTimer();
+
+        // Custom radio button selection
+        document.querySelectorAll('.option-label').forEach(label => {
+            label.addEventListener('click', function () {
+                const input = this.querySelector('input[type="radio"]');
+                const questionCard = this.closest('.question-card');
+
+                // Remove selected class from all options in this question
+                questionCard.querySelectorAll('.option-label').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+
+                // Add selected class to current option and check the radio
+                this.classList.add('selected');
+                input.checked = true;
+            });
+        });
+
+        // Form submission validation
+        document.getElementById('quizForm').addEventListener('submit', function (e) {
+            const totalQuestions = @Model.Count;
+            let answeredQuestions = 0;
+
+            // Count answered questions
+            for (let i = 0; i < totalQuestions; i++) {
+                const answered = document.querySelector(`input[name="userAnswers[${i}]"]:checked`);
+                if (answered) {
+                    answeredQuestions++;
+                }
+            }
+
+            if (answeredQuestions < totalQuestions) {
+                e.preventDefault();
+                if (confirm(`Имате отговорени ${answeredQuestions} от ${totalQuestions} въпроса. Сигурни ли сте, че искате да предадете теста?`)) {
+                    this.submit();
+                }
+            }
+        });
+    </script>
+}

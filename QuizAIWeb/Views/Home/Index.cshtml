@@ -1,0 +1,234 @@
+﻿@{
+    ViewData["Title"] = "QuizAI - AI Learning Adventure";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <!-- Tailwind & Custom Landing Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500&display=swap">
+    <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+
+    <style>
+        .black-theme {
+            background: #0a0a0a;
+            color: #ffffff;
+        }
+
+        .dark-card {
+            background: rgba(17, 17, 17, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .neon-glow-purple {
+            box-shadow: 0 0 20px rgba(118, 75, 162, 0.3);
+        }
+    </style>
+}
+
+<div class="font-sans black-theme overflow-hidden bg-grid-pattern">
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-600 rounded-full filter blur-3xl opacity-10 animate-float"></div>
+            <div class="absolute bottom-1/3 right-1/4 w-80 h-80 bg-purple-600 rounded-full filter blur-3xl opacity-10 animate-float-delay"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-900 rounded-full filter blur-3xl opacity-5"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6">
+                Your <span class="text-gradient">AI-Powered</span> Quiz Companion
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Learn smarter. Practice faster. Get instant feedback from our intelligent AI tutor.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a asp-controller="Playground" asp-action="Index"
+                   class="px-8 py-3 bg-gradient-to-r from-blue-600 to-violet-600 text-white font-medium rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 neon-glow">
+                    Start Learning
+                </a>
+                <a href="#howitworks"
+                   class="px-8 py-3 dark-card text-white font-medium rounded-full shadow-md hover:shadow-lg transition-all duration-300 border border-gray-700 hover:border-gray-500">
+                    How It Works
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-20 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-feather="chevron-down" class="text-gray-500 w-8 h-8"></i>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-black">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center text-white mb-16">
+                Smart Learning <span class="text-gradient">Features</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="dark-card p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-800 hover:border-blue-500/30 hover:neon-glow">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-600 to-violet-600 rounded-xl flex items-center justify-center mb-6 neon-glow">
+                        <i data-feather="cpu" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">AI Quiz Generator</h3>
+                    <p class="text-gray-400">Personalized quizzes tailored to your learning level and pace.</p>
+                </div>
+
+                <div class="dark-card p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-800 hover:border-blue-500/30 hover:neon-glow">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-600 to-violet-600 rounded-xl flex items-center justify-center mb-6 neon-glow">
+                        <i data-feather="message-square" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Smart Feedback</h3>
+                    <p class="text-gray-400">Instant explanations and targeted improvement suggestions.</p>
+                </div>
+
+                <div class="dark-card p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-800 hover:border-blue-500/30 hover:neon-glow">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-600 to-violet-600 rounded-xl flex items-center justify-center mb-6 neon-glow">
+                        <i data-feather="trending-up" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Progress Tracking</h3>
+                    <p class="text-gray-400">Visualize your learning journey with detailed analytics.</p>
+                </div>
+
+                <div class="dark-card p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-800 hover:border-blue-500/30 hover:neon-glow">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-600 to-violet-600 rounded-xl flex items-center justify-center mb-6 neon-glow">
+                        <i data-feather="award" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Gamified Learning</h3>
+                    <p class="text-gray-400">Earn badges and rewards as you master new concepts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="howitworks" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center text-white mb-16">
+                How <span class="text-gradient">QuizAI</span> Works
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-violet-600 text-white text-xl font-bold neon-glow">1</div>
+                    <h3 class="text-xl font-semibold mb-2 text-white">Choose Your Subject</h3>
+                    <p class="text-gray-400">Select from a wide range of school subjects.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-violet-600 text-white text-xl font-bold neon-glow">2</div>
+                    <h3 class="text-xl font-semibold mb-2 text-white">Take Your Quiz</h3>
+                    <p class="text-gray-400">Answer dynamically generated questions based on your level.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-violet-600 text-white text-xl font-bold neon-glow">3</div>
+                    <h3 class="text-xl font-semibold mb-2 text-white">Get Instant Results</h3>
+                    <p class="text-gray-400">Receive AI feedback and learning insights instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-600 to-violet-600 text-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-6">Ready to Transform Your Learning?</h2>
+            <p class="text-lg sm:text-xl mb-10 opacity-90 max-w-2xl mx-auto">
+                Sign up now and experience the future of personalized education.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a asp-controller="Account" asp-action="Register"
+                   class="px-8 py-3 bg-white text-blue-600 font-medium rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                    Get Started - It's Free
+                </a>
+                <a href="#features"
+                   class="px-8 py-3 bg-transparent text-white font-medium rounded-full border border-white hover:bg-white hover:text-blue-600 transition-all duration-300">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <script>
+        feather.replace();
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Animate feature cards
+            gsap.utils.toArray('.dark-card').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 80%",
+                        end: "bottom 20%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 0.8,
+                    delay: i * 0.1,
+                    ease: "power2.out"
+                });
+            });
+
+            // Animate how it works steps
+            gsap.utils.toArray('.text-center').forEach((step, i) => {
+                gsap.from(step, {
+                    scrollTrigger: {
+                        trigger: step,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 30,
+                    opacity: 0,
+                    duration: 0.6,
+                    delay: i * 0.2,
+                    ease: "back.out(1.2)"
+                });
+            });
+
+            // Floating animation for background elements
+            gsap.to('.animate-float', {
+                y: -20,
+                duration: 3,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+
+            gsap.to('.animate-float-delay', {
+                y: -15,
+                duration: 4,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
+                delay: 1
+            });
+        });
+
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+}
